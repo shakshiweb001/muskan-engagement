@@ -1320,3 +1320,282 @@ section {
   font-family: var(--display);
   color: var(--sage-deep);
 }
+
+/* =====================================================
+   SIMPLE, READABLE FONTS
+   (one gold script only for the big "Engagement" word)
+   ===================================================== */
+:root {
+  --serif: 'Poppins', system-ui, sans-serif;
+  --caps: 'Poppins', system-ui, sans-serif;
+  --deco: 'Poppins', system-ui, sans-serif;
+  --display: 'Playfair Display', Georgia, serif;
+  --names: 'Playfair Display', Georgia, serif;
+}
+body {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 16px;
+}
+.deva {
+  font-family: var(--deva);
+}
+.section-title,
+.person-name,
+.cal-month,
+.cd-title,
+.countdown-done,
+.closing-line,
+.letter-names,
+.hero-names,
+.monogram {
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 500;
+}
+.section-title {
+  font-size: clamp(32px, 7vw, 54px);
+  perspective: 600px;
+}
+.section-title em {
+  font-style: italic;
+}
+.title-word {
+  display: inline-block;
+  margin: 0 0.14em;
+}
+.hero-names {
+  font-size: clamp(32px, 7vw, 58px);
+  line-height: 1.2;
+}
+.hero-names .amp {
+  display: inline-block;
+  padding: 0 0.3em;
+  font-size: 0.75em;
+}
+.hero-sub {
+  font-weight: 300;
+  letter-spacing: 0.5em;
+}
+.eyebrow {
+  font-weight: 400;
+  letter-spacing: 0.18em;
+}
+.hero-date {
+  font-family: var(--caps);
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  font-size: clamp(12px, 3vw, 15px);
+}
+.kicker {
+  font-family: var(--caps);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.35em;
+}
+.letter-names { font-size: clamp(22px, 6vw, 34px); }
+.letter-small, .letter-date { font-weight: 500; }
+.seal-text { font-family: var(--script); }
+.person-name { font-size: clamp(24px, 5vw, 32px); }
+.person-role { font-weight: 500; }
+.cal-month { font-size: 30px; }
+.cal-day { font-size: 16px; font-weight: 400; }
+.cd-title { font-size: clamp(22px, 5vw, 28px); }
+.cd-num { font-family: var(--display); }
+.cd-label { font-weight: 500; }
+.quote-line { font-size: clamp(24px, 5.6vw, 38px); }
+.quote-body { font-size: clamp(15px, 3.8vw, 18px); line-height: 1.8; }
+.detail h4 { font-weight: 600; font-size: 13px; }
+.detail p { font-family: var(--display); font-size: 18px; }
+.closing-line { font-size: clamp(26px, 6vw, 40px); }
+.closing-sign { font-family: var(--serif); font-size: 16px; font-style: normal; }
+.monogram { font-size: 40px; }
+.btn { font-weight: 500; letter-spacing: 0.15em; }
+
+/* =====================================================
+   MAP
+   ===================================================== */
+.map-card {
+  max-width: 980px;
+  margin: 28px auto 0;
+  padding: 18px;
+  border-radius: 20px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  backdrop-filter: blur(6px);
+}
+.map-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  text-align: left;
+}
+.map-head h4 {
+  margin: 0;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+.map-head p {
+  margin: 4px 0 0;
+  font-size: 15px;
+  color: #fff3dc;
+}
+.map-pin {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid #f08aa4;
+  background: rgba(240, 138, 164, 0.18);
+  animation: pinBounce 1.8s ease-in-out infinite;
+}
+.map-pin svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: #ffc2d1;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.map-frame {
+  height: 360px;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  background: #2a0710;
+}
+.map-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.map-btn {
+  margin-top: 18px;
+}
+
+/* =====================================================
+   EXTRA ANIMATION
+   ===================================================== */
+.btn {
+  position: relative;
+  overflow: hidden;
+}
+.btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-20deg);
+  animation: shine 3.6s ease-in-out infinite;
+}
+.closing .rising-hearts {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.rising-hearts span {
+  position: absolute;
+  bottom: -30px;
+  color: #f08aa4;
+  opacity: 0;
+  animation: riseHeart 8s ease-in infinite;
+}
+@keyframes shine {
+  0% { left: -60%; }
+  60%, 100% { left: 130%; }
+}
+@keyframes riseHeart {
+  0% { transform: translateY(0) scale(0.6); opacity: 0; }
+  15% { opacity: 0.7; }
+  100% { transform: translateY(-640px) scale(1.2) rotate(25deg); opacity: 0; }
+}
+@keyframes pinBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* =====================================================
+   MOBILE
+   ===================================================== */
+@media (max-width: 640px) {
+  section {
+    padding: 64px 16px;
+  }
+  .hero {
+    padding: 56px 16px 90px;
+  }
+  .hero::after {
+    inset: 8px;
+  }
+  .hero-names {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-names .amp {
+    padding: 2px 0;
+  }
+  .hero-date span {
+    display: block;
+  }
+  .hero-date .dot {
+    display: none;
+  }
+  .eyebrow {
+    font-size: 10.5px;
+    max-width: 30em;
+  }
+  .floral {
+    width: clamp(90px, 28vw, 140px);
+    opacity: 0.85;
+  }
+  .couple-cards {
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 16px;
+  }
+  .save-card {
+    padding: 20px 14px;
+  }
+  .cal-heart {
+    width: 38px;
+    height: 36px;
+  }
+  .detail-grid {
+    gap: 14px;
+  }
+  .detail {
+    padding: 24px 18px;
+  }
+  .detail-icon {
+    width: 54px;
+    height: 54px;
+    margin-bottom: 10px;
+  }
+  .map-card {
+    padding: 14px;
+  }
+  .map-frame {
+    height: 260px;
+  }
+  .monogram {
+    width: 110px;
+    height: 110px;
+  }
+}

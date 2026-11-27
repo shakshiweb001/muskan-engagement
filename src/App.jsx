@@ -20,6 +20,49 @@ const up = (delay = 0) => ({
   transition: { duration: 0.9, delay, ease: [0.2, 0.7, 0.2, 1] },
 })
 
+// Cards flip in like a page turning
+const flip = (delay = 0) => ({
+  initial: { opacity: 0, rotateY: -75, y: 30, transformPerspective: 900 },
+  whileInView: { opacity: 1, rotateY: 0, y: 0, transformPerspective: 900 },
+  viewport: { once: true, amount: 0.3 },
+  transition: { duration: 1, delay, ease: [0.2, 0.7, 0.2, 1] },
+})
+// Slide in from the side
+const slide = (x, delay = 0) => ({
+  initial: { opacity: 0, x, scale: 0.96 },
+  whileInView: { opacity: 1, x: 0, scale: 1 },
+  viewport: { once: true, amount: 0.25 },
+  transition: { duration: 0.9, delay, ease: [0.2, 0.7, 0.2, 1] },
+})
+
+// Section title whose words rise one by one
+function Title({ words, className = '' }) {
+  return (
+    <motion.h3
+      className={`section-title ${className}`}
+      initial="hide"
+      whileInView="show"
+      viewport={{ once: true, amount: 0.6 }}
+      variants={{ show: { transition: { staggerChildren: 0.14 } } }}
+    >
+      {words.map((w, i) => (
+        <motion.span
+          key={i}
+          className="title-word"
+          variants={{
+            hide: { opacity: 0, y: 40, rotateX: 70, filter: 'blur(6px)' },
+            show: { opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)', transition: { duration: 0.8, ease: [0.2, 0.7, 0.2, 1] } },
+          }}
+        >
+          {w}
+        </motion.span>
+      ))}
+    </motion.h3>
+  )
+}
+
+const mapEmbed = `https://maps.google.com/maps?q=${encodeURIComponent(EVENT.mapsQuery)}&z=13&output=embed`
+
 const Icon = {
   date: (
     <svg viewBox="0 0 24 24" aria-hidden>
@@ -60,7 +103,7 @@ export default function App() {
     <>
       {!opened && <Envelope onOpen={() => music.current?.play()} onDone={() => setOpened(true)} />}
       <MusicToggle ref={music} />
-      {opened && <FallingPetals />}
+      {opened && <FallingPetals count={window.innerWidth < 640 ? 8 : 18} />}
 
       <main>
         {/* ---------- HERO ---------- */}
@@ -89,10 +132,14 @@ export default function App() {
               <Ornament className="gold" />
             </motion.div>
             <motion.h2 className="hero-names" {...heroIn(1.2)}>
-              {EVENT.groom} <span className="amp">&amp;</span> {EVENT.bride}
+              <span>{EVENT.groom}</span>
+              <span className="amp">&amp;</span>
+              <span>{EVENT.bride}</span>
             </motion.h2>
             <motion.p className="hero-date" {...heroIn(1.45)}>
-              Saturday · 05 December 2026 · 12:00 PM
+              <span>Saturday · 05 December 2026</span>
+              <span className="dot"> · </span>
+              <span>12:00 PM</span>
             </motion.p>
           </div>
           <a className="scroll-cue" href="#story" aria-label="Scroll down">
@@ -125,9 +172,7 @@ export default function App() {
           <motion.p className="kicker" {...up()}>
             The Couple
           </motion.p>
-          <motion.h3 className="section-title" {...up(0.1)}>
-            She said <em>yes!</em>
-          </motion.h3>
+          <Title words={['She', 'said', <em key="y">yes!</em>]} />
           <div className="couple-stage">
             <div className="couple-halo" />
             <Couple />
@@ -158,14 +203,12 @@ export default function App() {
           <motion.p className="kicker" {...up()}>
             Save the Date
           </motion.p>
-          <motion.h3 className="section-title" {...up(0.1)}>
-            5<sup>th</sup> December 2026
-          </motion.h3>
+          <Title words={[<span key="d">5<sup>th</sup></span>, 'December', '2026']} />
           <div className="save-grid">
-            <motion.div className="save-card" {...up(0.2)}>
+            <motion.div className="save-card" {...slide(-60, 0.1)}>
               <Calendar />
             </motion.div>
-            <motion.div className="save-card countdown-card" {...up(0.35)}>
+            <motion.div className="save-card countdown-card" {...slide(60, 0.25)}>
               <p className="cd-title">Counting down to forever</p>
               <Countdown />
               <a className="btn btn-gold" href={calendarUrl} target="_blank" rel="noreferrer">
@@ -180,21 +223,19 @@ export default function App() {
           <motion.p className="kicker light" {...up()}>
             When &amp; Where
           </motion.p>
-          <motion.h3 className="section-title light" {...up(0.1)}>
-            The Celebration
-          </motion.h3>
+          <Title className="light" words={['The', 'Celebration']} />
           <div className="detail-grid">
-            <motion.article className="detail" {...up(0.15)}>
+            <motion.article className="detail" {...flip(0.1)}>
               <div className="detail-icon">{Icon.date}</div>
               <h4>Date</h4>
               <p>{EVENT.dateLabel}</p>
             </motion.article>
-            <motion.article className="detail" {...up(0.3)}>
+            <motion.article className="detail" {...flip(0.25)}>
               <div className="detail-icon">{Icon.time}</div>
               <h4>Time</h4>
               <p>{EVENT.timeLabel}</p>
             </motion.article>
-            <motion.article className="detail" {...up(0.45)}>
+            <motion.article className="detail" {...flip(0.4)}>
               <div className="detail-icon">{Icon.venue}</div>
               <h4>Venue</h4>
               <p>
@@ -210,13 +251,56 @@ export default function App() {
               </a>
             </motion.article>
           </div>
+
+          <motion.div
+            className="map-card"
+            initial={{ opacity: 0, y: 60, scale: 0.92 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 1, ease: [0.2, 0.7, 0.2, 1] }}
+          >
+            <div className="map-head">
+              <span className="map-pin" aria-hidden>
+                {Icon.venue}
+              </span>
+              <div>
+                <h4>Find Your Way</h4>
+                <p>{EVENT.venueLines.join(', ')}</p>
+              </div>
+            </div>
+            <div className="map-frame">
+              <iframe
+                title="Venue location on Google Maps"
+                src={mapEmbed}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+            <a className="btn btn-gold map-btn" href={mapsUrl} target="_blank" rel="noreferrer">
+              Open in Google Maps
+            </a>
+          </motion.div>
         </section>
 
         {/* ---------- CLOSING ---------- */}
         <section className="closing has-floral">
           <Floral corner="tl" />
           <Floral corner="tr" tone="rose" />
-          <motion.div className="monogram" {...up()}>
+          <div className="rising-hearts" aria-hidden>
+            {Array.from({ length: 12 }, (_, i) => (
+              <span key={i} style={{ left: `${5 + i * 8}%`, animationDelay: `${(i * 0.9) % 7}s`, fontSize: `${12 + (i % 4) * 6}px` }}>
+                ❤
+              </span>
+            ))}
+          </div>
+          <motion.div
+            className="monogram"
+            initial={{ opacity: 0, scale: 0.4, rotate: -180 }}
+            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.2, type: 'spring', bounce: 0.35 }}
+          >
             <span>{EVENT.monogram[0]}</span>
             <em>&amp;</em>
             <span>{EVENT.monogram[1]}</span>

@@ -38,9 +38,11 @@ export default function Envelope({ onOpen, onDone }) {
 
   useEffect(() => () => timers.current.forEach(clearTimeout), [])
 
+  const started = useRef(false)
   const open = () => {
-    if (stage !== 'idle') return
-    onOpen?.()
+    if (started.current) return
+    started.current = true
+    onOpen?.() // starts the song inside the tap, which phones require
     setTilt({ x: 0, y: 0 })
     STEPS.forEach(([s, t]) => timers.current.push(setTimeout(() => setStage(s), t)))
     timers.current.push(setTimeout(() => onDone?.(), 4300))
@@ -59,6 +61,7 @@ export default function Envelope({ onOpen, onDone }) {
       className={`intro stage-${stage}`}
       onMouseMove={onMove}
       onTouchMove={onMove}
+      onClick={open}
       role="dialog"
       aria-label="Invitation envelope"
     >
@@ -187,7 +190,7 @@ export default function Envelope({ onOpen, onDone }) {
       </div>
 
       <p className="intro-hint">
-        <span className="tap-dot" /> Tap the seal to open
+        <span className="tap-dot" /> Tap to open 🎵
       </p>
     </div>
   )

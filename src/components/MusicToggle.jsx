@@ -52,7 +52,7 @@ const MusicToggle = forwardRef(function MusicToggle(_, ref) {
     <>
       <audio
         ref={audio}
-        src="/music.mp3"
+        src={`${import.meta.env.BASE_URL}music.mp3`}
         loop
         preload="auto"
         playsInline

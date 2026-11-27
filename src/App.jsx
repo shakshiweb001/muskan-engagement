@@ -179,7 +179,6 @@ export default function App() {
           </div>
           <div className="couple-cards">
             <motion.div className="person person-groom" {...up(0.1)}>
-              <span className="person-role">The Groom</span>
               <span className="person-name">{EVENT.groom}</span>
             </motion.div>
             <motion.div className="person-rings" {...up(0.25)} aria-hidden>
@@ -190,7 +189,6 @@ export default function App() {
               </svg>
             </motion.div>
             <motion.div className="person person-bride" {...up(0.4)}>
-              <span className="person-role">The Bride</span>
               <span className="person-name">{EVENT.bride}</span>
             </motion.div>
           </div>

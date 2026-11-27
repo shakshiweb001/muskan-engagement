@@ -1599,3 +1599,32 @@ body {
     height: 110px;
   }
 }
+
+/* Puppy: floppy ears + little hop */
+.tail { transform-origin: 568px 400px; }
+.pup-head { transform-origin: 546px 378px; }
+.ear-l {
+  transform-origin: 522px 328px;
+  animation: earFlop 2.6s ease-in-out infinite;
+}
+.ear-r {
+  transform-origin: 570px 328px;
+  animation: earFlopR 2.6s ease-in-out infinite;
+}
+.pup-hop {
+  animation: pupHop 3.2s ease-in-out infinite;
+}
+@keyframes earFlop {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(9deg); }
+}
+@keyframes earFlopR {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-9deg); }
+}
+@keyframes pupHop {
+  0%, 70%, 100% { transform: translateY(0); }
+  78% { transform: translateY(-10px); }
+  86% { transform: translateY(0); }
+  91% { transform: translateY(-4px); }
+}

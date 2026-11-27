@@ -249,40 +249,71 @@ export default function Couple() {
         style={{ transformOrigin: '548px 420px' }}
       >
         <g className="pup">
-          <g className="tail">
-            <path d="M572 402 Q604 384 594 350 Q586 374 566 390 Z" fill="#5f646e" />
-            <path d="M594 350 Q600 362 596 372 Q590 362 594 350 Z" fill="#f2f1ee" />
-          </g>
-          <ellipse cx="548" cy="406" rx="32" ry="26" fill="#efeeeb" />
-          <path d="M518 402 Q522 378 548 376 Q574 378 578 402 Q562 390 548 392 Q534 390 518 402 Z" fill="#5f646e" />
-          <rect x="530" y="406" width="13" height="26" rx="6" fill="#f7f6f3" />
-          <rect x="553" y="406" width="13" height="26" rx="6" fill="#f7f6f3" />
-          <ellipse cx="536" cy="432" rx="9" ry="5" fill="#f7f6f3" />
-          <ellipse cx="560" cy="432" rx="9" ry="5" fill="#f7f6f3" />
-          <g className="pup-head">
-            <path d="M524 342 L518 310 L542 330 Z" fill="#3c3f46" />
-            <path d="M526 336 L523 318 L536 330 Z" fill="#e7a3ad" />
-            <path d="M568 342 L574 310 L550 330 Z" fill="#3c3f46" />
-            <path d="M566 336 L569 318 L556 330 Z" fill="#e7a3ad" />
-            <circle cx="546" cy="356" r="27" fill="#efeeeb" />
-            <path d="M519 354 Q519 328 546 328 Q573 328 573 354 Q566 345 557 347 Q550 352 546 364 Q542 352 535 347 Q526 345 519 354 Z" fill="#3c3f46" />
-            <path d="M546 330 L550 344 L546 356 L542 344 Z" fill="#efeeeb" />
-            <circle cx="535" cy="344" r="2.4" fill="#efeeeb" />
-            <circle cx="557" cy="344" r="2.4" fill="#efeeeb" />
-            <g className="blink blink-pup">
-              <circle cx="536" cy="356" r="4.6" fill="#5aa9e6" />
-              <circle cx="556" cy="356" r="4.6" fill="#5aa9e6" />
-              <circle cx="536" cy="356" r="2" fill="#111" />
-              <circle cx="556" cy="356" r="2" fill="#111" />
-              <circle cx="537.5" cy="354.5" r="1" fill="#fff" />
-              <circle cx="557.5" cy="354.5" r="1" fill="#fff" />
+          <g className="pup-hop">
+            {/* fluffy curled tail */}
+            <g className="tail">
+              <path d="M570 404 Q608 398 604 360 Q602 342 587 347 Q597 372 566 392 Z" fill="#5f646e" />
+              <path d="M604 360 Q602 342 587 347 Q594 355 598 366 Z" fill="#fbfaf8" />
             </g>
-            <ellipse cx="546" cy="371" rx="12" ry="8.5" fill="#fbfaf8" />
-            <ellipse cx="546" cy="366" rx="4.4" ry="3.2" fill="#1b1b1b" />
-            <path className="tongue" d="M541 375 Q546 388 551 375 Z" fill="#ef7f95" />
+            {/* body */}
+            <ellipse cx="546" cy="408" rx="31" ry="27" fill="#5f646e" />
+            <ellipse cx="519" cy="425" rx="12" ry="10" fill="#5f646e" />
+            <ellipse cx="573" cy="425" rx="12" ry="10" fill="#5f646e" />
+            <path d="M526 394 Q546 382 566 394 Q574 418 562 432 L530 432 Q518 418 526 394 Z" fill="#fbfaf8" />
+            <path d="M530 384 Q535 396 540 386 Q544 398 548 386 Q552 398 556 386 Q560 396 564 384 Q548 393 530 384 Z" fill="#fbfaf8" />
+            {/* front legs + paws */}
+            <rect x="530" y="404" width="13" height="30" rx="6.5" fill="#fbfaf8" />
+            <rect x="550" y="404" width="13" height="30" rx="6.5" fill="#fbfaf8" />
+            <ellipse cx="536" cy="434" rx="9" ry="5.5" fill="#fbfaf8" stroke="#e3e1dc" />
+            <ellipse cx="557" cy="434" rx="9" ry="5.5" fill="#fbfaf8" stroke="#e3e1dc" />
+            <path d="M533 431 v5 M537 431 v5 M554 431 v5 M558 431 v5" stroke="#cfcac2" strokeWidth="1" />
+            {/* collar with bow + heart tag */}
+            <path d="M523 377 Q546 392 569 377" stroke="#b0122b" strokeWidth="5" fill="none" strokeLinecap="round" />
+            <path d="M546 395 C546 392 542 392 542 395 C542 397 546 399 546 401 C546 399 550 397 550 395 C550 392 546 392 546 395 Z" fill={GOLD} />
+
+            {/* head */}
+            <g className="pup-head">
+              <ellipse cx="546" cy="346" rx="31" ry="28" fill="#fbfaf8" />
+              <path d="M517 350 Q509 364 522 370 Q517 361 524 357 Z" fill="#fbfaf8" />
+              <path d="M575 350 Q583 364 570 370 Q575 361 568 357 Z" fill="#fbfaf8" />
+              {/* husky mask */}
+              <path d="M516 346 Q514 316 546 316 Q578 316 576 346 Q570 334 560 336 Q552 340 549 352 L543 352 Q540 340 532 336 Q522 334 516 346 Z" fill="#5f646e" />
+              <circle cx="531" cy="331" r="2.6" fill="#fbfaf8" />
+              <circle cx="561" cy="331" r="2.6" fill="#fbfaf8" />
+              {/* soft floppy ears */}
+              <g className="ear-l">
+                <path d="M520 326 Q500 322 497 350 Q497 370 510 367 Q519 352 527 334 Z" fill="#4a4e57" />
+                <path d="M517 333 Q505 335 504 351 Q505 359 510 358 Q516 347 521 337 Z" fill="#e7a3ad" opacity=".75" />
+              </g>
+              <g className="ear-r">
+                <path d="M572 326 Q592 322 595 350 Q595 370 582 367 Q573 352 565 334 Z" fill="#4a4e57" />
+                <path d="M575 333 Q587 335 588 351 Q587 359 582 358 Q576 347 571 337 Z" fill="#e7a3ad" opacity=".75" />
+              </g>
+              {/* big shiny puppy eyes */}
+              <g className="blink blink-pup">
+                <circle cx="533" cy="347" r="6.8" fill="#3d8fd1" />
+                <circle cx="559" cy="347" r="6.8" fill="#3d8fd1" />
+                <circle cx="533" cy="347" r="3.8" fill="#111" />
+                <circle cx="559" cy="347" r="3.8" fill="#111" />
+                <circle cx="535.5" cy="344.3" r="2.3" fill="#fff" />
+                <circle cx="561.5" cy="344.3" r="2.3" fill="#fff" />
+                <circle cx="531" cy="350" r="1" fill="#fff" />
+                <circle cx="557" cy="350" r="1" fill="#fff" />
+              </g>
+              <ellipse cx="522" cy="360" rx="5" ry="3" fill="#f4a3b6" opacity=".75" />
+              <ellipse cx="570" cy="360" rx="5" ry="3" fill="#f4a3b6" opacity=".75" />
+              {/* snout, nose, smile, tongue */}
+              <ellipse cx="546" cy="364" rx="15" ry="11" fill="#ffffff" stroke="#ece9e4" />
+              <path className="tongue" d="M540.5 371 Q540 385 546 386 Q552 385 551.5 371 Z" fill="#ef7f95" />
+              <path d="M546 373 L546 381" stroke="#d8607a" strokeWidth="1" />
+              <path d="M538 357 Q546 352 554 357 Q553 364 546 366 Q539 364 538 357 Z" fill="#1b1b1b" />
+              <ellipse cx="543" cy="357" rx="2.2" ry="1.1" fill="#fff" opacity=".7" />
+              <path d="M546 366 L546 369 M538 368 Q542 373 546 369 Q550 373 554 368" stroke="#3a3a3a" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+            </g>
+            {/* bow on collar */}
+            <path d="M533 381 L546 387 L533 393 Z M559 381 L546 387 L559 393 Z" fill="#8d1426" />
+            <circle cx="546" cy="387" r="3" fill={GOLD} />
           </g>
-          <path d="M534 380 L546 386 L534 392 Z M558 380 L546 386 L558 392 Z" fill="#8d1426" />
-          <circle cx="546" cy="386" r="2.6" fill={GOLD} />
         </g>
       </motion.g>
     </svg>
